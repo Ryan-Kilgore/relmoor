@@ -1,0 +1,9 @@
+gate	status	exit
+benchmark-package	PASS	0
+stage-shared-atomics	PASS	0
+benchmark-statistics	PASS	0
+build-timing	PASS	0
+trace-forwarding	PASS	0
+build-traced	PASS	0
+tool-correlation	PASS	0
+trace-isolation	PASS	0

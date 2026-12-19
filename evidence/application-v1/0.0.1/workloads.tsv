@@ -1,0 +1,11 @@
+build	workers	probe_option	workload	sessions	measured_turns	audited_operations	measured_pongs	censored_pings	audit	host_conditions_valid
+initial	single	reliable	stream	4	3275	-	-	0	passed	false
+initial	single	reliable	mixed	12	2099	815	755	0	passed	false
+serial	single	default	stream	4	4788	-	-	0	passed	false
+serial	single	default	mixed	12	1786	724	3	10	passed	false
+serial	single	reliable	stream	4	3046	-	-	0	passed	false
+serial	single	reliable	mixed	12	1825	717	692	0	passed	false
+release	single	default	stream	4	2757	-	-	0	passed	false
+release	single	default	mixed	12	1505	605	9	80	passed	false
+release	split	default	stream	4	7220	-	-	0	passed	false
+release	split	default	mixed	12	9504	5739	1000	0	passed	false

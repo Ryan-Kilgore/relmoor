@@ -1,0 +1,39 @@
+Sanitizer reports and fixtures: $ROOT/.local/sanitize/tsan/check.KIONtoYm
+60f89601651548a47f0648e61a823e05b68cac37e5f8b2b585dcd53d99d57e34  $ROOT/.local/sanitize/tsan/postgresql-19.0/bin/postgres
+a0dc6c25a1ef686b82ecf2119d988dcd5b954834e786cefb165fdf2f5ffd3b6c  $ROOT/.local/sanitize/tsan/build/harness.so
+2ea4ce98eb2c8d366e21f0780dd1eb8c1829cd8b4608ea96edcfa3fc51fff8f8  $ROOT/.local/sanitize/tsan/build/harness--1.0.sql
+loaded harness.so sha256=a0dc6c25a1ef686b82ecf2119d988dcd5b954834e786cefb165fdf2f5ffd3b6c
+PASS runtime mailbox: paired FIFO/cancel rows against Lean after immediate restart
+PASS runtime: concurrent_claim
+PASS runtime: rollback
+PASS runtime: lost_receipt
+PASS runtime: strong_fence
+PASS runtime: weak_fence
+PASS runtime: refund_generation
+fixture retained: $ROOT/.local/t/h-_7s_1t3e
+composition SQL demos (coding, durable, nested): harness.so sha256=a0dc6c25a1ef686b82ecf2119d988dcd5b954834e786cefb165fdf2f5ffd3b6c
+PASS PostgreSQL integration
+loaded harness.so sha256=a0dc6c25a1ef686b82ecf2119d988dcd5b954834e786cefb165fdf2f5ffd3b6c
+fixture retained: $ROOT/.local/t/h-ngucpffe
+postgres stress: seed=0xc03 rounds=24 claims=24 backend_kills=3 immediate_restarts=1 mail_processed=48 mail_withdrawn=24 physical_effects=24
+PASS PostgreSQL stress
+loaded harness.so sha256=a0dc6c25a1ef686b82ecf2119d988dcd5b954834e786cefb165fdf2f5ffd3b6c
+PASS fuzz seed=0xc03a capacity=0 reserve=0 mail-steps=128 valid-definitions=32 invalid-definitions=32
+PASS fuzz seed=0xc03b capacity=2 reserve=1 mail-steps=128 valid-definitions=32 invalid-definitions=32
+PASS fuzz seed=0xc03c capacity=3 reserve=0 mail-steps=128 valid-definitions=32 invalid-definitions=32
+PASS fuzz seed=0xc03d capacity=5 reserve=3 mail-steps=128 valid-definitions=32 invalid-definitions=32
+fixture retained: $ROOT/.local/t/h-6ee29zzl
+PASS PostgreSQL fuzz
+loaded hardening review harness.so sha256=a0dc6c25a1ef686b82ecf2119d988dcd5b954834e786cefb165fdf2f5ffd3b6c
+PASS hardening review: stable_registration
+PASS hardening review: consistent_attribution
+PASS hardening review: guarded_child
+PASS hardening review: mailbox_audit
+fixture retained: $ROOT/.local/t/h-18_qcbd1
+PASS loaded contract cut: readback_and_retry
+PASS loaded contract cut: independent_cancellation
+PASS loaded contract cut: nonwrapping_authority_and_identity
+PASS loaded contract cut: addressed_reservation_authority
+PASS loaded contract cut: selected_child_result
+fixture retained: $ROOT/.local/t/h-8w1ppk8k
+PASS tsan loaded-server integration, stress, fuzz, review and contract cuts; no sanitizer reports

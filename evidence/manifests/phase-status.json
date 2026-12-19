@@ -1,0 +1,12 @@
+{
+  "bootstrap": {"status": "completed", "evidence": ["evidence/reports/bootstrap.md"]},
+  "phases": {
+    "0": {"status": "completed", "evidence": ["evidence/reports/phase-0.md"]},
+    "1": {"status": "completed", "evidence": ["evidence/reports/phase-1.md"]},
+    "2": {"status": "completed", "evidence": ["evidence/reports/phase-2.md"]},
+    "3": {"status": "completed", "evidence": ["evidence/reports/phase-3.md"]},
+    "4": {"status": "completed", "evidence": ["evidence/reports/phase-4.md"]},
+    "5": {"status": "completed", "evidence": ["evidence/reports/phase-5.md"]},
+    "6": {"status": "completed", "evidence": ["evidence/reports/phase-6.md", "evidence/reports/phase-6-profile.md", "evidence/reports/phase-6-consumer-coverage.jsonl", "evidence/reports/phase-6-mailbox-audit.md"]}
+  }
+}

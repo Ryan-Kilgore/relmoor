@@ -1,0 +1,5 @@
+9e7526bd2d8f9c9990432d8a868350351fb6f1fb425942ebbbc1cc8f3f4b08bf  application/tests/oracle-v11/ReleaseWitnesses.lean
+b6d82f21dadba2ec07d79094815e84be6ecbcb60dbca4fce5c6279070b975d7c  application/tests/oracle-v11/coverage.tsv
+23430cbf0287fb3075bcffe85a8eb583c691d349e25a5117e115e2b7c663574c  application/tests/oracle-v11/verify.py
+9eb2cb8c6b830532306e950b69ad4b0f66d17eb1f42af20badb2d5e61360cfd5  scripts/application/audit-corpus.sh
+09cde6fb071899bcdbc5b46b1decdef1b65391bd8822ba146ce86cc6d636288b  toolchain/application/core3-v1.1.tar.gz

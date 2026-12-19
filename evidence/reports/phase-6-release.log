@@ -1,0 +1,24 @@
+loaded harness.so sha256=684fb6cbc34365eac62b9b391368f49445fa8a4b6a472f353c6037479e5dabd6
+PASS runtime mailbox: paired FIFO/cancel rows against Lean after immediate restart
+PASS runtime: concurrent_claim
+PASS runtime: rollback
+PASS runtime: lost_receipt
+PASS runtime: strong_fence
+PASS runtime: weak_fence
+PASS runtime: refund_generation
+composition SQL demos (coding, durable, nested): harness.so sha256=684fb6cbc34365eac62b9b391368f49445fa8a4b6a472f353c6037479e5dabd6
+PASS PostgreSQL integration
+loaded harness.so sha256=684fb6cbc34365eac62b9b391368f49445fa8a4b6a472f353c6037479e5dabd6
+postgres stress: seed=0xc03 rounds=24 claims=24 backend_kills=3 immediate_restarts=1 mail_processed=48 mail_withdrawn=24 physical_effects=24
+PASS PostgreSQL stress
+loaded harness.so sha256=684fb6cbc34365eac62b9b391368f49445fa8a4b6a472f353c6037479e5dabd6
+PASS fuzz seed=0xc03a capacity=0 reserve=0 mail-steps=128 valid-definitions=32 invalid-definitions=32
+PASS fuzz seed=0xc03b capacity=2 reserve=1 mail-steps=128 valid-definitions=32 invalid-definitions=32
+PASS fuzz seed=0xc03c capacity=3 reserve=0 mail-steps=128 valid-definitions=32 invalid-definitions=32
+PASS fuzz seed=0xc03d capacity=5 reserve=3 mail-steps=128 valid-definitions=32 invalid-definitions=32
+PASS PostgreSQL fuzz
+loaded hardening review harness.so sha256=684fb6cbc34365eac62b9b391368f49445fa8a4b6a472f353c6037479e5dabd6
+PASS hardening review: stable_registration
+PASS hardening review: consistent_attribution
+PASS hardening review: guarded_child
+PASS hardening review: mailbox_audit

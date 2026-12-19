@@ -1,0 +1,7 @@
+requirement	status	observation
+standalone driver build and deterministic controls	PASS	Denial, EOF, cancellation, stale consent, invalid model, and unresolved outcomes rejected
+scoped administrative readback	PASS	Matching fixture execution only; mismatched session and execution returned no row
+real operator OAuth and approval	NOT RUN	No operator sign-in or real tool approval in this qualification session
+provider socket ownership during real inference	NOT RUN	No live inference samples
+CSV evaluator and generated test review	NOT RUN	No generated workspace; no score
+release acceptance	INCOMPLETE	Not substituted with a seeded fixture or API key

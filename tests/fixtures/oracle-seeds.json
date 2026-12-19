@@ -1,0 +1,10 @@
+[
+  {"seed": 3, "steps": 12},
+  {"seed": 17, "steps": 15},
+  {"seed": 41, "steps": 18},
+  {"seed": 73, "steps": 20},
+  {"seed": 109, "steps": 13},
+  {"seed": 211, "steps": 16},
+  {"seed": 307, "steps": 19},
+  {"seed": 401, "steps": 21}
+]

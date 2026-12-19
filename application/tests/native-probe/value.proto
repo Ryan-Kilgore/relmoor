@@ -1,0 +1,7 @@
+syntax = "proto3";
+package core3.probe;
+option optimize_for = LITE_RUNTIME;
+
+message Value {
+  optional uint64 count = 1;
+}

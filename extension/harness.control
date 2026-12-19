@@ -1,0 +1,7 @@
+comment = 'Durable graph execution and bounded mailbox'
+default_version = '1.0'
+module_pathname = 'harness'
+schema = 'harness'
+relocatable = false
+superuser = true
+trusted = false

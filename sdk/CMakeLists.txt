@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.19)
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    include(../scripts/application/clang.cmake)
+    harness_clang_defaults(CXX)
+    project(relmoor_sdk LANGUAGES CXX)
+    harness_require_clang(CXX)
+endif()
+
+if(NOT TARGET harness_quic)
+    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../transport" "${CMAKE_CURRENT_BINARY_DIR}/relmoor-transport")
+endif()
+
+find_package(OpenSSL 3...<4 REQUIRED COMPONENTS Crypto)
+
+add_library(relmoor_sdk STATIC src/backend.cpp src/cursor.cpp src/runner.cpp)
+add_library(relmoor::sdk ALIAS relmoor_sdk)
+set_target_properties(relmoor_sdk PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_compile_features(relmoor_sdk PUBLIC cxx_std_23)
+target_include_directories(relmoor_sdk PUBLIC include)
+target_link_libraries(relmoor_sdk PUBLIC harness_messages OpenSSL::Crypto PRIVATE harness_quic)

@@ -1,0 +1,10 @@
+gate	status	exit	log	reason
+benchmark-package	PASS	0	benchmark-package.log	completed
+stage-shared-atomics	PASS	0	stage-shared-atomics.log	completed
+benchmark-statistics	PASS	0	benchmark-statistics.log	completed
+build-timing	PASS	0	build-timing.log	completed
+mixed-probe-accounting	PASS	0	mixed-probe-accounting.log	completed
+trace-forwarding	PASS	0	trace-forwarding.log	completed
+build-traced	PASS	0	build-traced.log	completed
+tool-correlation	PASS	0	tool-correlation.log	completed
+trace-isolation	PASS	0	trace-isolation.log	completed

@@ -1,0 +1,267 @@
+scripts/gates/verify-core3.sh "$@"
+PASS: core3-v1 (102 files)
+PASS: lean (8 files)
+PASS: tests (22 files)
+mathlib: 56a005855ea17e0b0958f73ec801ae140b0a1679
+plausible: dfa4f38190d07c37e315953e08b90fe2d95b3c24
+LeanSearchClient: d6b4c7be5be75ec4917c873ac50c756dc1436372
+importGraph: a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93
+proofwidgets: df72b022e558978a1c50264cfc4d7fec86fa8e04
+aesop: 4a174c490d8707121c4a9290800489f105d85e07
+Qq: dce0ad79c486cb1fb504af04f953c3466b0c6db8
+batteries: 66e469188fe07963e5cf666c7d4433f45b8131c5
+Cli: c24fe6078c630e89b489bffe59b3e20ac30d12c8
+NNQ
+kernel audit: 93 declarations
+EffectiveLimit
+kernel audit: 108 declarations
+FlagVector
+kernel audit: 20 declarations
+Spine
+kernel audit: 79 declarations
+Dist
+kernel audit: 118 declarations
+Moore
+kernel audit: 39 declarations
+Prefix
+kernel audit: 15 declarations
+Simulation
+kernel audit: 46 declarations
+Coupling
+kernel audit: 34 declarations
+DA0Prediction
+kernel audit: 70 declarations
+Pigeonhole
+kernel audit: 6 declarations
+SourceOracle
+true
+false
+true
+false
+true
+false
+kernel audit: 79 declarations
+ChoiceBoundary
+'Core3.ChoiceBoundary.extraction_implies_choice' does not depend on any axioms
+kernel audit: 9 declarations
+Commutation
+kernel audit: 8 declarations
+Dispatch
+kernel audit: 45 declarations
+Certificate
+true
+false
+kernel audit: 26 declarations
+Terminal
+kernel audit: 107 declarations
+OracleArena
+kernel audit: 6 declarations
+Synthesis
+kernel audit: 117 declarations
+CrashBoundary
+kernel audit: 51 declarations
+DA0
+kernel audit: 241 declarations
+Progress
+kernel audit: 39 declarations
+Segala
+kernel audit: 26 declarations
+SharedCompose
+kernel audit: 53 declarations
+OracleTransport
+kernel audit: 9 declarations
+AntichainBasis
+kernel audit: 36 declarations
+SynthesisComplete
+kernel audit: 3 declarations
+TerminalSynthesis
+kernel audit: 62 declarations
+DA0Bisim
+kernel audit: 15 declarations
+DA0Finite
+kernel audit: 33 declarations
+CrashBudget
+(7, 2, true)
+kernel audit: 170 declarations
+CrashComplete
+(16, 3, true)
+kernel audit: 219 declarations
+CrashReadbackRace
+kernel audit: 139 declarations
+Obligation
+kernel audit: 48 declarations
+DA0Stochastic
+kernel audit: 16 declarations
+ProbabilityProgress
+kernel audit: 50 declarations
+ProjectedController
+kernel audit: 78 declarations
+SynthesisNumbered
+kernel audit: 33 declarations
+AntichainPre
+kernel audit: 32 declarations
+BoundedDisclosure
+kernel audit: 59 declarations
+FactoredDisclosure
+kernel audit: 72 declarations
+SynthesisClosed
+kernel audit: 12 declarations
+ProgressExtract
+kernel audit: 89 declarations
+ProgressLayers
+kernel audit: 66 declarations
+Mailbox
+kernel audit: 328 declarations
+SharedObligationExamples
+kernel audit: 107 declarations
+ProbGameMap
+kernel audit: 54 declarations
+ProbabilityPayoff
+kernel audit: 11 declarations
+ProbabilityScheduler
+kernel audit: 68 declarations
+ProbabilitySupport
+kernel audit: 29 declarations
+CompositionalCert
+kernel audit: 123 declarations
+Delegation
+kernel audit: 312 declarations
+ProjectedCrashExamples
+kernel audit: 101 declarations
+RemoteDelegation
+kernel audit: 363 declarations
+Antichain
+kernel audit: 37 declarations
+MailboxCrash
+kernel audit: 40 declarations
+MultiDelegation
+kernel audit: 386 declarations
+PublicEvidence
+kernel audit: 156 declarations
+AntichainSynthesize
+kernel audit: 31 declarations
+TerminalAntichain
+kernel audit: 19 declarations
+MailboxDurable
+kernel audit: 54 declarations
+SplitWinnerRefinement
+kernel audit: 326 declarations
+BoundedSynthesize
+kernel audit: 14 declarations
+MemoryMerging
+kernel audit: 20 declarations
+MinimumDisclosure
+kernel audit: 26 declarations
+AntichainProgress
+kernel audit: 23 declarations
+TerminalAntichainSynthesize
+kernel audit: 12 declarations
+SynthesisExamples
+some (true, 3)
+none
+(5, some (true, 3))
+[some (true, 1), some (true, 1), some (true, 1), none]
+(none, some (true, 2))
+kernel audit: 73 declarations
+ProgressSynthesize
+kernel audit: 26 declarations
+DA0Examples
+(11, 29)
+(false, true)
+([3, 2, 6], some (true, 1, 6), some (true, 1, 6))
+([3, 2, 3, 3, 2], some (true, 3, 8), some (true, 3, 8))
+(some (true, 3, 3), some (true, 2, 3), some (true, true, 3))
+kernel audit: 28 declarations
+TerminalExamples
+some true
+none
+none
+none
+kernel audit: 191 declarations
+AntichainExamples
+(7, (5, 2), (2, 2, 2), some (true, 3, 3), some (true, 2, 4))
+(7, (2, 3), (2, 3, 2), none, none)
+[[(15, (7, 2), (3, 2, 3), some (true, 4, 4), some (true, 3, 6)), (15, (3, 3), (3, 3, 3), none, none)],
+  [(63, (11, 2), (5, 2, 5), some (true, 6, 6), some (true, 5, 10)), (63, (5, 3), (5, 3, 5), none, none)],
+  [(255, (15, 2), (7, 2, 7), some (true, 8, 8), some (true, 7, 14)), (255, (7, 3), (7, 3, 7), none, none)]]
+kernel audit: 18 declarations
+BoundedTags
+some (true,
+ 1,
+ [SourceOracle.Action.cont (SourceOracle.Contracts.BoundedTags.Command.check 0),
+  SourceOracle.Action.stop (0, none),
+  SourceOracle.Action.stop (0, some 0),
+  SourceOracle.Action.stop (0, some 1)])
+kernel audit: 103 declarations
+CrashReadback
+some (true,
+ 2,
+ [SourceOracle.Action.cont (SourceOracle.Contracts.Crash.Command.attempt),
+  SourceOracle.Action.stop (SourceOracle.Contracts.Crash.Diagnosis.done),
+  SourceOracle.Action.cont (SourceOracle.Contracts.Crash.Command.readback),
+  SourceOracle.Action.stop (SourceOracle.Contracts.Crash.Diagnosis.done),
+  SourceOracle.Action.stop (SourceOracle.Contracts.Crash.Diagnosis.notDone)])
+some (true, 1, some (SourceOracle.Action.stop (SourceOracle.Contracts.Crash.Diagnosis.unknown)))
+kernel audit: 226 declarations
+DA0Probability
+[(401, 850), (359, 670)]
+[[(1, 1), (401, 850), (449, 850)], [(1, 1), (359, 670), (311, 670)]]
+kernel audit: 34 declarations
+ExactDedupB3
+some (true, 2)
+kernel audit: 111 declarations
+ExactDedupNat
+kernel audit: 161 declarations
+Fence
+(4, some (true, 1, 3))
+(8, some (true, 2, 6))
+kernel audit: 158 declarations
+Retention
+(3,
+ some (true,
+  1,
+  [SourceOracle.Action.cont (SourceOracle.Contracts.Retention.Command.probe 0),
+   SourceOracle.Action.stop (0, SourceOracle.Contracts.Retention.Status.unknown),
+   SourceOracle.Action.stop (0, SourceOracle.Contracts.Retention.Status.retained)]),
+ some (true,
+  1,
+  [SourceOracle.Action.cont (SourceOracle.Contracts.Retention.Command.submit 0),
+   SourceOracle.Action.stop (0, SourceOracle.Contracts.Retention.Status.unknown),
+   SourceOracle.Action.stop (0, SourceOracle.Contracts.Retention.Status.retained)]))
+kernel audit: 268 declarations
+ProbabilityExamples
+((9, 10, true), 1, 10, false)
+kernel audit: 29 declarations
+ProgressExamples
+some (true, 1, 6, SourceOracle.Action.cont (Core3.DA0.DA0Cmd.query), true)
+(some (true, 3, 6, 1),
+ some [(SourceOracle.Action.cont (Core3.DA0.DA0Cmd.service), 1),
+  (SourceOracle.Action.stop false, 0),
+  (SourceOracle.Action.stop true, 0)])
+(some (true, 3, 8, 1),
+ some [(SourceOracle.Action.cont (Core3.DA0.DA0Cmd.service), 1),
+  (SourceOracle.Action.stop false, 0),
+  (SourceOracle.Action.stop true, 0)])
+some (true, 1, 21, SourceOracle.Action.cont (Core3.DA0.DA0Cmd.query), true)
+(29,
+  [[5, 3], [5, 3, 5, 5, 4, 4, 4, 3, 2, 3, 2], [5, 3, 8, 8, 7, 7, 7, 6, 6, 6, 5, 5, 4, 4, 4, 3, 4, 2],
+    [5, 3, 8, 8, 7, 7, 7, 6, 6, 6, 8, 8, 7, 7, 7, 6, 6, 6, 5, 7, 7, 6, 5, 5, 4, 5]],
+  some (true, 9, 43, 3))
+(some (true,
+  [(SourceOracle.Action.cont (SourceOracle.Synthesis.Terminal.Examples.Command.attempt), 1),
+   (SourceOracle.Action.stop (SourceOracle.Synthesis.Terminal.Examples.Diagnosis.unknown), 0)]),
+ some (true,
+  [(SourceOracle.Action.cont (SourceOracle.Synthesis.Terminal.Examples.Command.attempt), 1),
+   (SourceOracle.Action.stop (SourceOracle.Synthesis.Terminal.Examples.Diagnosis.unknown), 0)]),
+ none,
+ none)
+kernel audit: 22 declarations
+CrashFence
+kernel audit: 222 declarations
+DA0Coupling
+kernel audit: 2 declarations
+FenceTags
+kernel audit: 197 declarations
+CouplingExamples
+kernel audit: 95 declarations
+PASS: 85 fresh modules; transitive axiom audit

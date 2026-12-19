@@ -1,0 +1,11 @@
+run	instrumentation	replies	probes	p99_ns	under_1ms
+server	ordinary	128	128	505541	true
+initial-candidate	tsan	128	128	1530460	false
+server	asan	128	128	242286	true
+server	tsan	128	128	1020010	false
+rerun	tsan	128	128	1315939	false
+trace	tsan	128	128	978062	true
+physical	tsan	128	128	988211	true
+server-physical	ordinary	128	128	777603	true
+server-physical	asan	128	128	956831	true
+server-physical	tsan	128	128	1132330	false

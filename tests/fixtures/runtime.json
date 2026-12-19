@@ -1,0 +1,72 @@
+{
+  "partial-transition": {
+    "claim": {
+      "before": {"status":"queued","worker":null,"generation":0,"obligation":"open","free":1,"history":[1,2]},
+      "observerDuring": {"status":"queued","worker":null,"generation":0,"obligation":"open","free":1,"history":[1,2]},
+      "writerDuring": {"status":"claimed","worker":"work_a","generation":1,"obligation":"open","free":1,"history":[1,2,3]},
+      "afterRollback": {"status":"queued","worker":null,"generation":0,"obligation":"open","free":1,"history":[1,2]}
+    },
+    "settle": {
+      "before": {"status":"dispatched","worker":"work_a","generation":1,"obligation":"open","free":1,"history":[1,2,3,4,5]},
+      "observerDuring": {"status":"dispatched","worker":"work_a","generation":1,"obligation":"open","free":1,"history":[1,2,3,4,5]},
+      "writerDuring": {"status":"settled","worker":"work_a","generation":1,"obligation":"discharged","free":1,"history":[1,2,3,4,5,6]},
+      "afterRollback": {"status":"dispatched","worker":"work_a","generation":1,"obligation":"open","free":1,"history":[1,2,3,4,5]}
+    }
+  },
+  "worker-only-guard": {
+    "valid": {"principal":"work_b","generation":2,"sqlstate":null,"applied":true},
+    "other": {"principal":"work_a","generation":2,"sqlstate":"42501","applied":false},
+    "stale": {"principal":"work_b","generation":1,"sqlstate":"55000","applied":false},
+    "current": {"principal":"work_b","generation":2}
+  },
+  "effect-in-transaction": {
+    "timeline":["dispatch-intent","commit","recipient-offer","recipient-blocked","recipient-delivered","settle"],
+    "pausedTransaction":"idle", "secondSessionSawAttempt":true, "settleTransaction":"separate"
+  },
+  "retry-creates-op": {
+    "accepted":42,
+    "attempts":[{"operation":42,"attempt":91,"generation":1,"worker":"work_a"},{"operation":42,"attempt":103,"generation":2,"worker":"work_b"}],
+    "afterCrash":{"operation":42,"attempts":[91],"obligation":"open"}
+  },
+  "refund-aba": {
+    "capacity":1,
+    "rows":[
+      {"command":"reserve","token":4,"held":4,"free":0},
+      {"command":"refund","token":4,"held":null,"free":1,"released":true},
+      {"command":"reserve","token":5,"held":5,"free":0},
+      {"command":"refund","token":4,"held":5,"free":0,"released":false},
+      {"command":"refund","token":5,"held":null,"free":1,"released":true},
+      {"command":"refund","token":5,"held":null,"free":1,"released":false}
+    ]
+  },
+  "mutable-definition": {
+    "published":[{"name":"rules","revision":5},{"name":"rules","revision":8}],
+    "admissions":[{"run":62,"revision":5},{"run":63,"revision":8}],
+    "execution":[{"run":62,"revision":5,"value":"A"},{"run":63,"revision":8,"value":"B"}]
+  },
+  "replay-redispatch": {
+    "observed":[{"operation":42,"report":"committed","value":"ok"}],
+    "replayed":[{"operation":42,"report":"committed","value":"ok"}],
+    "callsBefore":8,"callsAfter":8,"eventsBefore":6,"eventsAfter":6,
+    "history":[
+      {"event":1,"prior":null,"run":62,"revision":5,"kind":"admit","actor":"ctl","command":"admit"},
+      {"event":2,"prior":1,"run":62,"revision":5,"kind":"step","actor":"ctl","command":"tool","operation":42,"obligation":42},
+      {"event":3,"prior":2,"run":62,"revision":5,"kind":"claim","actor":"work_b","command":"claim","operation":42,"obligation":42,"generation":2},
+      {"event":4,"prior":3,"run":62,"revision":5,"kind":"dispatch","actor":"work_b","command":"dispatch","operation":42,"obligation":42,"attempt":103,"generation":2},
+      {"event":5,"prior":4,"run":62,"revision":5,"kind":"evidence","actor":"receipt","command":"record_evidence","operation":42,"obligation":42,"attempt":103,"evidence":31},
+      {"event":6,"prior":5,"run":62,"revision":5,"kind":"settle","actor":"work_b","command":"settle","operation":42,"obligation":42,"attempt":103,"generation":2,"evidence":31,"observation":{"operation":42,"report":"committed","value":"ok"}}
+    ]
+  },
+  "paradigm-specialization": {
+    "digests":["0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef","0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef","0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"],
+    "observations":["coding-tool-result","resumed-after-worker-loss","join-result"],
+    "tree":{"run":1,"children":[2,3],"status":"done","value":[["nested"],"sibling"]},
+    "children":[{"run":2,"children":[4],"status":"done","value":["nested"]},{"run":3,"children":[],"status":"done","value":"sibling"},{"run":4,"children":[],"status":"done","value":"nested"}],
+    "joinBeforeFirstChildDone":"55000"
+  },
+  "uncertain-reconciliation": {
+    "weak":[{"evidence":"readbackAbsent","report":"unknown","obligation":"open"},{"evidence":"rejected","report":"unknown","obligation":"open"}],
+    "positive":{"evidence":"deduplicated","report":"committed","obligation":"open","firstAttempt":91,"settlingAttempt":103},
+    "quiescent":{"evidence":"joinedCommitted","fence":true,"drained":true,"report":"committed","obligation":"discharged","firstAttempt":91}
+  }
+}

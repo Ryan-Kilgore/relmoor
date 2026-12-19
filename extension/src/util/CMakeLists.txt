@@ -1,0 +1,6 @@
+add_library(harness_json STATIC json.cpp)
+set_target_properties(harness_json PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_compile_features(harness_json PUBLIC cxx_std_23)
+target_include_directories(harness_json PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_include_directories(harness_json SYSTEM PUBLIC "${RELMOOR_NATIVE_DIR}/include")
+target_link_libraries(harness_json PUBLIC "${RELMOOR_NATIVE_DIR}/lib/libyyjson.a")

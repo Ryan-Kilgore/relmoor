@@ -1,0 +1,329 @@
+syntax = "proto3";
+package relmoor.wire;
+option optimize_for = LITE_RUNTIME;
+
+// Wire framing carries the selected child, not the oneof wrappers.
+message ControlRequest {
+  reserved 16;
+  bytes request_id = 1;
+  oneof body {
+    Hello hello = 2;
+    OpenSession open_session = 3;
+    AttachSession attach_session = 4;
+    DetachSession detach_session = 5;
+    Prompt prompt = 6;
+    CursorAck cursor_ack = 7;
+    Interrupt interrupt = 8;
+    LoginStart login_start = 9;
+    LoginResult login_result = 10;
+    AccountRequest account_request = 11;
+    ModelRequest model_request = 12;
+    Ping ping = 13;
+    ListSessions list_sessions = 14;
+    WatchSessions watch_sessions = 15;
+    ServerStatusRequest server_status = 17;
+  }
+}
+
+message ControlReply {
+  reserved 10, 12;
+  bytes request_id = 1;
+  oneof body {
+    Welcome welcome = 2;
+    Session session = 3;
+    Detached detached = 4;
+    Admitted admitted = 5;
+    Failure failure = 6;
+    LoginChallenge login_challenge = 7;
+    Account account = 8;
+    ModelList model_list = 9;
+    ToolSettled tool_settled = 11;
+    Acknowledged acknowledged = 13;
+    SessionList session_list = 14;
+    WatchStarted watch_started = 15;
+    ServerStatus server_status = 16;
+  }
+}
+
+enum RoutingClass {
+  ROUTING_CLASS_UNSPECIFIED = 0;
+  EXTERNAL_RUNNER = 1;
+  IN_DB = 2;
+}
+message Primitive {
+  string action = 1;
+  uint32 version = 2;
+  RoutingClass routing_class = 3;
+}
+message ServerLimits {
+  uint32 max_frame_bytes = 1;
+  uint32 max_attachments = 2;
+  uint32 max_preview_bytes = 3;
+  uint32 max_chunk_bytes = 4;
+  uint32 max_active_associations = 5;
+  uint32 max_draining_associations = 6;
+  uint32 max_active_tool_exchanges = 7;
+}
+message Hello {
+  bytes binding_id = 1;
+  uint64 binding_version = 2;
+  uint32 roles = 3;
+  repeated Primitive primitives = 4;
+  bytes pairing_proof = 5;
+  uint64 capabilities = 6;
+  bytes instance_id = 7;
+}
+message Welcome {
+  bytes binding_id = 1;
+  uint64 binding_version = 2;
+  uint32 roles = 3;
+  bytes owner_id = 4;
+  bytes workspace_id = 5;
+  bytes runner_id = 6;
+  uint64 runner_incarnation = 7;
+  bytes observer_id = 8;
+  uint64 observer_key_version = 9;
+  repeated Primitive primitives = 10;
+  uint64 capabilities = 11;
+  ServerLimits limits = 12;
+  bytes instance_id = 13;
+}
+message OpenSession {
+  string model = 1;
+  optional bytes credential_id = 2;
+  map<string, string> labels = 3;
+  optional bytes trace_id = 4;
+  bool attach = 5;
+}
+message AttachSession { bytes session_id = 1; uint64 after_sequence = 2; }
+message DetachSession { bytes session_id = 1; bytes attachment_id = 2; }
+message Detached { bytes session_id = 1; bytes attachment_id = 2; }
+message Session {
+  bytes session_id = 1;
+  bytes attachment_id = 2;
+  uint64 after_sequence = 3;
+  uint64 latest_sequence = 4;
+  string model = 5;
+  bytes workspace_id = 6;
+  uint64 min_retained_sequence = 7;
+  optional bytes parent_session_id = 8;
+}
+message Prompt {
+  bytes session_id = 1;
+  string text = 2;
+  optional bytes credential_id = 3;
+  optional bytes trace_id = 4;
+  map<string, string> labels = 5;
+}
+message Admitted { bytes session_id = 1; uint64 execution_id = 2; }
+message CursorAck { bytes session_id = 1; bytes attachment_id = 2; uint64 sequence = 3; }
+message Interrupt { bytes session_id = 1; uint64 execution_id = 2; }
+message Acknowledged {}
+message Ping {}
+
+message ListSessions {
+  optional bytes workspace_id = 1;
+  repeated ExecutionStatus.Phase phases = 2;
+  map<string, string> label_filter = 3;
+  uint32 page_size = 4;
+  string page_token = 5;
+}
+message SessionSummary {
+  bytes session_id = 1;
+  optional bytes parent_session_id = 2;
+  bytes workspace_id = 3;
+  string model = 4;
+  ExecutionStatus.Phase phase = 5;
+  bool needs_input = 6;
+  uint64 latest_sequence = 7;
+  uint64 min_retained_sequence = 8;
+  uint64 created_at_unix_ns = 9;
+  uint64 updated_at_unix_ns = 10;
+  map<string, string> labels = 11;
+  string first_prompt_summary = 12;
+  uint64 total_input_tokens = 13;
+  uint64 total_output_tokens = 14;
+  uint64 total_tool_calls = 15;
+}
+message SessionList {
+  repeated SessionSummary sessions = 1;
+  string next_page_token = 2;
+}
+message WatchSessions {
+  optional bytes workspace_id = 1;
+  map<string, string> label_filter = 2;
+}
+message WatchStarted { bytes watch_id = 1; }
+message SessionSummaryDelta {
+  SessionSummary summary = 1;
+  bool removed = 2;
+}
+message ServerStatusRequest {}
+message ServerStatus {
+  string package_version = 1;
+  bool db_ready = 2;
+  uint32 active_associations = 3;
+  uint32 active_attachments = 4;
+  uint32 active_tool_exchanges = 5;
+  bool backpressured = 6;
+}
+
+message LoginStart { uint32 loopback_port = 1; }
+message LoginChallenge { string authorization_url = 1; }
+message LoginResult {
+  string state = 1;
+  string issued_client_id = 2;
+  oneof result { string code = 3; string error = 4; }
+}
+message AccountRequest {}
+message Account { bool signed_in = 1; string label = 2; }
+message ModelRequest {}
+message ModelList {
+  message Model { string slug = 1; string display_name = 2; }
+  repeated Model models = 1;
+}
+message Failure {
+  enum Kind {
+    KIND_UNSPECIFIED = 0;
+    INVALID = 1;
+    UNAUTHENTICATED = 2;
+    FORBIDDEN = 3;
+    CONFLICT = 4;
+    UNAVAILABLE = 5;
+    PROVIDER = 6;
+    RATE_LIMIT = 7;
+    INTERNAL = 8;
+    CURSOR_EXPIRED = 9;
+    BUDGET_EXCEEDED = 10;
+    AMBIGUOUS_EFFECT = 11;
+  }
+  Kind kind = 1;
+  string detail = 2;
+  uint32 retry_after_seconds = 3;
+  bool retryable = 4;
+  optional uint64 min_available_sequence = 5;
+  optional bool archived = 6;
+}
+
+message DurableEvent {
+  uint64 sequence = 1;
+  uint64 execution_id = 2;
+  uint64 created_at_unix_ns = 12;
+  oneof detail {
+    UserText user_text = 3;
+    AssistantMessage assistant_message = 4;
+    ExecutionStatus status = 5;
+    Usage usage = 6;
+    ToolOffered tool_offered = 7;
+    ToolOutput tool_output = 8;
+    ToolObservation tool_observation = 9;
+    LegacyModelText legacy_model_text = 10;
+    LegacyToolEvent legacy_tool_event = 11;
+  }
+  // Reserved for future additive typed visualization events (VisualizationDefinition, SeriesAppend, etc.).
+  reserved 20 to 39;
+}
+message UserText { string text = 1; }
+message AssistantMessage { uint32 epoch = 1; string display_text = 2; }
+message ExecutionStatus {
+  enum Phase {
+    PHASE_UNSPECIFIED = 0;
+    ACCEPTED = 1;
+    INFERENCING = 2;
+    AWAITING_RUNNER = 3;
+    DISPATCHED = 4;
+    RECONCILING = 5;
+    COMPLETED = 6;
+    FAILED = 7;
+    CANCELED = 8;
+    CANCEL_REQUESTED = 9;
+    AMBIGUOUS = 10;
+  }
+  Phase phase = 1;
+  string detail = 2;
+}
+message Usage {
+  uint64 input_tokens = 1;
+  uint64 output_tokens = 2;
+  uint64 cached_input_tokens = 3;
+  uint64 reasoning_tokens = 4;
+  uint64 duration_ms = 5;
+  string model = 6;
+}
+message LegacyModelText { string delta = 1; }
+message ToolOffered {
+  uint64 operation_id = 1;
+  Primitive primitive = 2;
+  bytes arguments_json = 3;
+  uint64 attempt_id = 4;
+  uint64 generation = 5;
+  string target_summary = 6;
+}
+message ToolOutput { uint64 operation_id = 1; uint32 sequence = 2; Channel channel = 3; bytes data = 4; }
+message ToolObservation { uint64 operation_id = 1; Disposition disposition = 2; }
+// Unframed public v1 Event projection, never a v2 authority input.
+message LegacyToolEvent { bytes v1_event = 1; }
+
+message AttemptRef {
+  bytes session_id = 1;
+  uint64 execution_id = 2;
+  uint64 operation_id = 3;
+  uint64 attempt_id = 4;
+  uint64 generation = 5;
+  bytes nonce = 6;
+}
+message ToolCancel { AttemptRef ref = 1; }
+message ToolSettled { AttemptRef ref = 1; }
+message ServerToolRecord {
+  oneof body { ToolDispatch dispatch = 1; }
+}
+message RunnerToolRecord {
+  reserved 2;
+  oneof body {
+    ToolReceipt receipt = 1;
+    ToolCompletion completion = 3;
+  }
+}
+message ToolDispatch {
+  Primitive primitive = 1;
+  bytes arguments_json = 2;
+  bytes arguments_sha256 = 3;
+  optional bytes snapshot_sha256 = 4;
+  bytes owner_id = 5;
+  bytes workspace_id = 6;
+  bytes runner_id = 7;
+  uint64 runner_incarnation = 8;
+  bytes observer_id = 9;
+  uint64 observer_key_version = 10;
+  bytes runner_binding_id = 11;
+  uint64 runner_binding_version = 12;
+}
+message ToolReceipt {}
+enum Channel {
+  CHANNEL_UNSPECIFIED = 0;
+  STDOUT = 1;
+  STDERR = 2;
+}
+message ToolCompletion {
+  bytes request_id = 1;
+  Disposition disposition = 2;
+  optional bytes chunk_sha256 = 3;
+  optional bytes signature = 4;
+}
+message Disposition {
+  Outcome outcome = 1;
+  optional sint32 exit_code = 2;
+  optional uint32 signal = 3;
+  bool truncated = 4;
+  string detail = 5;
+  uint32 final_sequence = 6;
+}
+enum Outcome {
+  OUTCOME_UNSPECIFIED = 0;
+  SUCCEEDED = 1;
+  FAILED = 2;
+  DECLINED = 3;
+  CANCELED = 4;
+  TIMED_OUT = 5;
+  AMBIGUOUS = 6;
+}

@@ -1,0 +1,5 @@
+mode	layout	exit	ping_sent	pongs	censored	overlapping_pongs	audited_tool_operations	mixed_host_conditions_valid	qualification
+quick-periodic	single	0	1000	994	6	994	1533	false	diagnostic subset
+quick-periodic	split	0	1000	1000	0	1000	6722	false	diagnostic subset
+full-continuous	single	0	2511	2504	7	2495	1568	false	host conditions failed
+full-continuous	split	0	33920	33920	0	33920	4452	false	host conditions failed
